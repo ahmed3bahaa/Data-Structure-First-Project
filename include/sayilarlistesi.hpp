@@ -1,24 +1,39 @@
-/** 
-* @file: sayilarlistesi.hpp
-* @description: sayi dugumu tutacak olan bagli liste.
-* @course: bilgisayar muhendisligi 2.ogretim veriyapilari
-* @assignment: birnci odev
-* @date: 26/11/2023
-*/
-#ifndef sayilarlistesi_hpp
-#define sayilarlistesi_hpp
+#ifndef SAYILARLISTESI_HPP
+#define SAYILARLISTESI_HPP
 
- #include"dugum.hpp"
- #include<iostream>
- using namespace std;
- class sayilar{
-	 
-	 dugum *head;
-	public:
-	sayilar();
-	bool isEmpty() ;
-	int firstelement();
-	 
- };
- 
+#include "dugum.hpp"
+
+#include <cstddef>
+#include <iosfwd>
+#include <string>
+
+class sayilarlistesi {
+public:
+    sayilarlistesi();
+    ~sayilarlistesi();
+
+    sayilarlistesi(const sayilarlistesi&) = delete;
+    sayilarlistesi& operator=(const sayilarlistesi&) = delete;
+
+    static sayilarlistesi dosyadanOku(const std::string& dosyaYolu);
+
+    bool bosMu() const;
+    std::size_t uzunluk() const;
+    void ekle(const sayi& deger);
+    void tekleriBasaAl();
+    void basamaklariTersCevir();
+    const sayi* enBuyuk() const;
+    std::string metin() const;
+
+private:
+    dugum* head_;
+    dugum* tail_;
+    std::size_t uzunluk_;
+
+    void temizle();
+    void sonaBagla(dugum* node);
+};
+
+std::ostream& operator<<(std::ostream& os, const sayilarlistesi& liste);
+
 #endif
