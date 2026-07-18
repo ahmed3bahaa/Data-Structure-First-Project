@@ -1,31 +1,20 @@
-/** 
-* @file dugum.hpp
-* @description: sayi listesini tutacak olan dugum ve adresi yazdik.
-* @course: bilgisayar muhendisligi 2.ogretim veriyapilari
-* @assignment: birnci odev
-* @date: 26/11/2023
-*/
+#ifndef DUGUM_HPP
+#define DUGUM_HPP
 
-#ifndef dugum_hpp
-#define dugum_hpp
+#include "sayi.hpp"
 
-#include"sayi.hpp"
- #include<iostream>
- using namespace std;
-class node{
-	private:
-	 int sayi;
-	 node*next;
-	 public:
-	 node(int , node*);
-	 
-	 
-	 
-	 int enb(dugum&);
+class dugum {
+public:
+    explicit dugum(const sayi& deger, dugum* sonraki = nullptr);
 
-    
-   
-	 
-	 };
- 
+    const sayi& deger() const;
+    sayi& deger();
+    dugum* sonraki() const;
+    void sonrakiAta(dugum* yeniSonraki);
+
+private:
+    sayi deger_;
+    dugum* sonraki_;
+};
+
 #endif
