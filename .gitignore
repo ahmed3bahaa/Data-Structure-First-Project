@@ -1,0 +1,21 @@
+# Build outputs
+bin/
+build/
+lib/
+*.o
+*.obj
+*.exe
+*.out
+
+# IDE and editor state
+.vs/
+.vscode/
+*.user
+*.suo
+*.sdf
+*.opensdf
+*.VC.db
+
+# OS files
+Thumbs.db
+.DS_Store
