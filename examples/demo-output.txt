@@ -1,0 +1,5 @@
+Baslangic listesi: 1 -> 22 -> 33 -> 456 -> 798 -> 5432
+En buyuk sayi: 5432
+Tek sayilar basa alindi: 1 -> 33 -> 22 -> 456 -> 798 -> 5432
+Basamak dugumleri ters cevrildi: 1 -> 33 -> 22 -> 654 -> 897 -> 2345
+En buyuk sayi: 2345
