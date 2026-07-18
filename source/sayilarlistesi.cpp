@@ -12,6 +12,28 @@ sayilarlistesi::~sayilarlistesi() {
     temizle();
 }
 
+sayilarlistesi::sayilarlistesi(sayilarlistesi&& diger) noexcept
+    : head_(diger.head_), tail_(diger.tail_), uzunluk_(diger.uzunluk_) {
+    diger.head_ = nullptr;
+    diger.tail_ = nullptr;
+    diger.uzunluk_ = 0;
+}
+
+sayilarlistesi& sayilarlistesi::operator=(sayilarlistesi&& diger) noexcept {
+    if (this != &diger) {
+        temizle();
+        head_ = diger.head_;
+        tail_ = diger.tail_;
+        uzunluk_ = diger.uzunluk_;
+
+        diger.head_ = nullptr;
+        diger.tail_ = nullptr;
+        diger.uzunluk_ = 0;
+    }
+
+    return *this;
+}
+
 sayilarlistesi sayilarlistesi::dosyadanOku(const std::string& dosyaYolu) {
     std::ifstream dosya(dosyaYolu);
     if (!dosya.is_open()) {

@@ -14,6 +14,8 @@ public:
 
     sayilarlistesi(const sayilarlistesi&) = delete;
     sayilarlistesi& operator=(const sayilarlistesi&) = delete;
+    sayilarlistesi(sayilarlistesi&& diger) noexcept;
+    sayilarlistesi& operator=(sayilarlistesi&& diger) noexcept;
 
     static sayilarlistesi dosyadanOku(const std::string& dosyaYolu);
 
