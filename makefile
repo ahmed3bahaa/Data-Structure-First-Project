@@ -1,13 +1,31 @@
-TUM: compile run	
-	
-	
-compile:
-	g++ -I ./include/ -o ./lib/basamak.o -c ./src/basamak.cpp
-	g++ -I ./include/ -o ./lib/sayi.o -c ./src/sayi.cpp
-	g++ -I ./include/ -o ./lib/dugum.o -c ./src/dugum.cpp
-	g++ -I ./include/ -o ./lib/sayilarlistesi.o -c ./src/sayilarlistesi.cpp
-	g++ -I ./include/ -o ./bin/test ./lib/basamak.o ./lib/sayi.o ./lib/dugum.o ./lib/sayilarlistesi.o ./src/test.cpp
-	
-run:
-	./bin/test
-	
+CXX ?= g++
+CXXFLAGS ?= -std=c++17 -Wall -Wextra -pedantic -Iinclude
+
+TARGET := bin/test
+SOURCES := \
+	source/basamak.cpp \
+	source/sayi.cpp \
+	source/dugum.cpp \
+	source/sayilarlistesi.cpp \
+	source/test.cpp
+
+.PHONY: TUM all compile run demo clean
+
+TUM: compile run
+
+all: compile
+
+compile: $(TARGET)
+
+$(TARGET): $(SOURCES)
+	mkdir -p bin
+	$(CXX) $(CXXFLAGS) -o $(TARGET) $(SOURCES)
+
+run: compile
+	./$(TARGET) source/sayilar.txt
+
+demo: compile
+	./$(TARGET) source/sayilar.txt --demo
+
+clean:
+	rm -rf bin build lib
