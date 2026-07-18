@@ -1,20 +1,17 @@
-/** 
-* @file: basamak.hpp
-* @description: basamaklari ve adresi tutacak olan dugum
-* @course: bilgisayar muhendisligi 2.ogretim veriyapilari
-* @assignment: birnci odev
-* @date: 26/11/2023
-*/
+#ifndef BASAMAK_HPP
+#define BASAMAK_HPP
 
+class basamak {
+public:
+    explicit basamak(int deger, basamak* sonraki = nullptr);
 
- #include<iostream>
- using namespace std;
-class basamak{
-	private:
-	 int item;
-	 basamak *next;
-	 public:
-	basamak(int, basamak*);
-	 
- };
- 
+    int deger() const;
+    basamak* sonraki() const;
+    void sonrakiAta(basamak* yeniSonraki);
+
+private:
+    int deger_;
+    basamak* sonraki_;
+};
+
+#endif
