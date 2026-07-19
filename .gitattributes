@@ -3,3 +3,4 @@
 *.hpp text eol=lf
 makefile text eol=lf
 *.pdf binary
+*.svg text eol=lf
