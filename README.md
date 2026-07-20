@@ -35,16 +35,18 @@ java -jar .\Runnable_jar_file\odev.jar
 When prompted, enter:
 
 1. The Git repository URL to analyze.
-2. The local directory path where the repository should be cloned.
+2. A new empty local directory path where the repository should be cloned.
 
 Example:
 
 ```text
 please enter the git repositry url!
 https://github.com/example/example-java-project.git
-please enter the directory path!
+please enter a new empty directory path for cloning!
 C:\Users\YourName\Desktop\example-java-project
 ```
+
+Do not paste the PowerShell prompt itself as the clone path. For example, enter only `C:\Users\YourName\Desktop\example-java-project`, not `PS C:\Users\YourName\Desktop>`.
 
 ## Compile And Run From Source
 

@@ -15,7 +15,6 @@ import org.eclipse.jgit.api.errors.GitAPIException;
 import org.eclipse.jgit.lib.ObjectId;
 import org.eclipse.jgit.lib.ObjectLoader;
 import org.eclipse.jgit.lib.Repository;
-import org.eclipse.jgit.lib.RepositoryBuilder;
 import org.eclipse.jgit.revwalk.RevCommit;
 import org.eclipse.jgit.revwalk.RevWalk;
 import org.eclipse.jgit.treewalk.TreeWalk;
@@ -25,12 +24,87 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.BufferedReader;
 import java.io.FileReader;
+import java.nio.file.InvalidPathException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+import ch.qos.logback.classic.Level;
+import ch.qos.logback.classic.Logger;
+import org.slf4j.LoggerFactory;
 
 
 public class Program {
+	private static void configureLogging() {
+		Logger rootLogger = (Logger) LoggerFactory.getLogger(Logger.ROOT_LOGGER_NAME);
+		rootLogger.setLevel(Level.WARN);
+	}
+
+	private static String removeQuotes(String value) {
+		if (value.length() >= 2) {
+			boolean doubleQuoted = value.startsWith("\"") && value.endsWith("\"");
+			boolean singleQuoted = value.startsWith("'") && value.endsWith("'");
+			if (doubleQuoted || singleQuoted) {
+				return value.substring(1, value.length() - 1).trim();
+			}
+		}
+		return value;
+	}
+
+	private static String cleanTextInput(String input) {
+		if (input == null) {
+			return "";
+		}
+		return removeQuotes(input.trim());
+	}
+
+	private static String cleanDirectoryInput(String input) {
+		String value = cleanTextInput(input);
+
+		if (value.startsWith("PS ") && value.endsWith(">")) {
+			value = value.substring(3, value.length() - 1).trim();
+		} else if (value.contains(">")) {
+			String afterPrompt = value.substring(value.lastIndexOf(">") + 1).trim();
+			if (!afterPrompt.isEmpty()) {
+				value = afterPrompt;
+			} else {
+				value = value.substring(0, value.length() - 1).trim();
+			}
+		}
+
+		return removeQuotes(value);
+	}
+
+	private static boolean isEmptyDirectory(File directory) {
+		if (!directory.exists()) {
+			return true;
+		}
+		File[] files = directory.listFiles();
+		return files != null && files.length == 0;
+	}
+
+	private static boolean isValidCloneDirectory(File directory) {
+		try {
+			directory.toPath();
+		} catch (InvalidPathException e) {
+			System.out.println("Invalid directory path: " + e.getInput());
+			return false;
+		}
+
+		File parent = directory.getAbsoluteFile().getParentFile();
+		if (parent != null && !parent.exists()) {
+			System.out.println("The parent directory does not exist: " + parent.getAbsolutePath());
+			return false;
+		}
+
+		if (!isEmptyDirectory(directory)) {
+			System.out.println("The clone directory must be empty or not exist yet.");
+			System.out.println("Please choose a new folder, for example: " + new File(directory.getParentFile(), "repo-to-analyze").getPath());
+			return false;
+		}
+
+		return true;
+	}
+
 	public static String ClassName(File file) throws IOException {
         FileReader fileReader = new FileReader(file);
         BufferedReader bufferedReader = new BufferedReader(fileReader);
@@ -233,26 +307,38 @@ public class Program {
 
 
     public static void main(String[] args)throws IOException {
+        configureLogging();
        // String repoURL = "https://github.com/mfadak/Odev1Ornek.git";
-    	Scanner scanner = new Scanner(System.in);
-    	System.out.println("please enter the git repositry url!");
-    	
-    	String repoURL = scanner.nextLine();
-    	System.out.println("please enter the directory path!");
-    	
-   	String cloneDirectoryPath = scanner.nextLine();
-   	scanner.close();
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("please enter the git repositry url!");
+
+        String repoURL = cleanTextInput(scanner.nextLine());
+        System.out.println("please enter a new empty directory path for cloning!");
+
+        String cloneDirectoryPath = cleanDirectoryInput(scanner.nextLine());
+        scanner.close();
+
+        if (repoURL.isEmpty()) {
+            System.out.println("Repository URL cannot be empty.");
+            return;
+        }
+        if (cloneDirectoryPath.isEmpty()) {
+            System.out.println("Directory path cannot be empty.");
+            return;
+        }
+
    //     String cloneDirectoryPath = "C:\\Users\\Ahmed_364\\Desktop\\desk2\\Ornek\\src\\pkt";
-        File directory = new File(cloneDirectoryPath);
+        File directory = new File(cloneDirectoryPath).getAbsoluteFile();
+        if (!isValidCloneDirectory(directory)) {
+            return;
+        }
 
         try (Git git = Git.cloneRepository()// klonlama
                 .setURI(repoURL)
-                .setDirectory(new File(cloneDirectoryPath))
+                .setDirectory(directory)
                 .call()) {
 
-            Repository repository = new RepositoryBuilder()
-                    .setGitDir(new File(cloneDirectoryPath + "/.git"))
-                    .build();
+            Repository repository = git.getRepository();
 
             try (RevWalk revWalk = new RevWalk(repository)) {// pull ve commit islemleri
                 ObjectId head = repository.resolve("HEAD");
@@ -264,7 +350,7 @@ public class Program {
                         if (treeWalk.getPathString().endsWith(".java")) {
                             ObjectId objectId = treeWalk.getObjectId(0);
                             ObjectLoader loader = repository.open(objectId);
-                            File file = new File(cloneDirectoryPath + "/" + treeWalk.getPathString());
+                            File file = new File(directory, treeWalk.getPathString());
                             try (FileOutputStream stream = new FileOutputStream(file)) {
                                 loader.copyTo(stream);
                             }
@@ -309,10 +395,9 @@ public class Program {
             
          
         }
-        } catch (IOException | GitAPIException e) {// errorler tutma
+        } catch (IOException | GitAPIException | RuntimeException e) {// errorler tutma
             System.out.println("Failed to clone Java files: " + e.getMessage());
         }
        
     }
 }
-
