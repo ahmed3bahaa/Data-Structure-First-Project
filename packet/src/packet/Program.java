@@ -105,6 +105,14 @@ public class Program {
 		return true;
 	}
 
+	private static String readRequiredLine(Scanner scanner, String emptyMessage) {
+		if (!scanner.hasNextLine()) {
+			System.out.println(emptyMessage);
+			return "";
+		}
+		return scanner.nextLine();
+	}
+
 	public static String ClassName(File file) throws IOException {
         FileReader fileReader = new FileReader(file);
         BufferedReader bufferedReader = new BufferedReader(fileReader);
@@ -312,16 +320,17 @@ public class Program {
         Scanner scanner = new Scanner(System.in);
         System.out.println("please enter the git repositry url!");
 
-        String repoURL = cleanTextInput(scanner.nextLine());
-        System.out.println("please enter a new empty directory path for cloning!");
-
-        String cloneDirectoryPath = cleanDirectoryInput(scanner.nextLine());
-        scanner.close();
-
+        String repoURL = cleanTextInput(readRequiredLine(scanner, "No repository URL was entered."));
         if (repoURL.isEmpty()) {
+            scanner.close();
             System.out.println("Repository URL cannot be empty.");
             return;
         }
+        System.out.println("please enter a new empty directory path for cloning!");
+
+        String cloneDirectoryPath = cleanDirectoryInput(readRequiredLine(scanner, "No clone directory path was entered."));
+        scanner.close();
+
         if (cloneDirectoryPath.isEmpty()) {
             System.out.println("Directory path cannot be empty.");
             return;
@@ -368,6 +377,7 @@ public class Program {
             	
             	File files = new File(cloneDirectoryPath);
             	List<File> javaFiles = findJavaFiles(directory);
+                int analyzedClassCount = 0;
             	
             	if(files != null) 
             	{
@@ -375,6 +385,7 @@ public class Program {
             		{
             			
             			if(ClassName(file)!= null) {// fonksiyon cagrma
+                            analyzedClassCount++;
             				System.out.println("Sinif : "+ClassName(file)+".java");
             			System.out.println("javadoc : " +JavaDoc(file));
             			System.out.println("Yorum satir sayisi : "+Digeryorum(file));
@@ -392,6 +403,9 @@ public class Program {
             			
             		}
             	}
+                System.out.println("Analysis complete.");
+                System.out.println("Java files found: " + javaFiles.size());
+                System.out.println("Classes analyzed: " + analyzedClassCount);
             
          
         }
