@@ -1,6 +1,7 @@
 * text=auto
-*.cpp text eol=lf
-*.hpp text eol=lf
-makefile text eol=lf
+*.java text eol=lf
+*.md text eol=lf
+*.xml text eol=lf
+*.prefs text eol=lf
+*.jar binary
 *.pdf binary
-*.svg text eol=lf

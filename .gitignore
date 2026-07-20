@@ -1,21 +1,15 @@
-# Build outputs
-bin/
-build/
-lib/
-*.o
-*.obj
-*.exe
-*.out
+.metadata/
+**/.metadata/
+.remote-inspect/
 
-# IDE and editor state
-.vs/
-.vscode/
-*.user
-*.suo
-*.sdf
-*.opensdf
-*.VC.db
+packet/bin/
+*.class
 
-# OS files
-Thumbs.db
+*.log
+*.lock
+
 .DS_Store
+.idea/
+.vscode/
+out/
+target/
