@@ -2,6 +2,19 @@
 
 Java 17 console application for the first Data Structures assignment. The program clones a Git repository, finds Java source files inside the cloned project, and prints source-code metrics for each detected Java class.
 
+## Example Output
+
+These screenshots show the application starting point and two sample metric outputs after a Java repository is analyzed.
+
+<p align="center">
+  <img src="docs/images/Initial.png" alt="Initial console prompt" width="48%">
+  <img src="docs/images/Output1.png" alt="First metric output" width="48%">
+</p>
+
+<p align="center">
+  <img src="docs/images/Output2.png" alt="Second metric output" width="48%">
+</p>
+
 ## Features
 
 - Clones a repository from a URL entered at runtime.
